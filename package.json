@@ -1,0 +1,62 @@
+{
+  "name": "tourreview-crawler",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/run-test.js",
+    "install": "npm run install:layer",
+    "zip:api-gateway": "mkdir -p dist && zip -r dist/api-gateway.zip api-gateway common",
+    "upload:api-gateway": "aws lambda update-function-code --function-name api-gateway --zip-file \"fileb://dist/api-gateway.zip\"",
+    "zip:orchestrator": "mkdir -p dist && zip -r dist/orchestrator.zip orchestrator common",
+    "upload:orchestrator": "aws lambda update-function-code --function-name orchestrator --zip-file \"fileb://dist/orchestrator.zip\"",
+    "zip:parser": "mkdir -p dist && zip -r dist/parser.zip parser common",
+    "upload:parser": "aws lambda update-function-code --function-name parser --zip-file \"fileb://dist/parser.zip\"",
+    "zip:store": "mkdir -p dist && zip -r dist/store.zip store common",
+    "upload:store": "aws lambda update-function-code --function-name store --zip-file \"fileb://dist/store.zip\"",
+    "install:layer": "cd layer/nodejs && npm install && cd ../..",
+    "zip:layer": "mkdir -p dist && cd layer && zip -r ../dist/layer.zip nodejs && cd ..",
+    "publish-layer": "aws lambda publish-layer-version --layer-name node-dependencies --zip-file fileb://dist/layer.zip --compatible-runtimes nodejs20.x",
+    "zip:crawler": "mkdir -p dist && zip -r dist/crawler.zip crawler common",
+    "zip:chromium-layer": "mkdir -p dist && cd chromium-layer && zip -r ../dist/chromium-layer.zip nodejs && cd ..",
+    "publish-chromium-layer": "aws lambda publish-layer-version --layer-name chromium-layer --zip-file fileb://dist/chromium-layer.zip --compatible-runtimes nodejs20.x"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tour-review/tourreview-crawler.git"
+  },
+  "author": "Koochapps",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tour-review/tourreview-crawler/issues"
+  },
+  "homepage": "https://github.com/tour-review/tourreview-crawler#readme",
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.536.0",
+    "aws-sdk": "^2.1581.0",
+    "cheerio": "^1.0.0-rc.12",
+    "date-fns": "^3.6.0",
+    "dotenv": "^16.4.5",
+    "dynamoose": "^4.0.0",
+    "express": "^4.18.3",
+    "http-proxy": "^1.18.1",
+    "js-yaml": "^4.1.0",
+    "jsdom": "^24.0.0",
+    "mysql": "^2.18.1",
+    "node-fetch": "^2.7.0",
+    "puppeteer": "^22.6.2",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "puppeteer-real-browser": "^1.2.16",
+    "serverless-http": "^3.2.0",
+    "undetected-browser": "^2.0.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.6.0",
+    "eslint": "^9.6.0",
+    "globals": "^15.8.0",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

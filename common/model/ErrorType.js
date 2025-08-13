@@ -1,0 +1,11 @@
+class ErrorType {
+  static UNEXPECTED = "UNEXPECTED"; //WRONG
+  static WRONG_URL = "INVALID_URL"; //WRONG
+  static CAPTCHA = "CAPTCHA"; //CAPTCHA
+  static CONNECTION_ERROR = "CONNECTION_ERROR"; //CAPTCHA
+  static TIMEOUT_ERROR = "TIMEOUT_ERROR"; //CAPTCHA
+  static LIMIT_ATTEMPTS_EXCEEDED = "LIMIT_ATTEMPTS_EXCEEDED"; //CAPTCHA
+  static EMPTY = "EMPTY";
+}
+
+module.exports = ErrorType;

@@ -1,0 +1,35 @@
+name: Publish To PROD
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish-prod:
+    name: Publish new Lambda version and update alias
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        lambda-function: [ 'parser', 'api-gateway', 'orchestrator', 'crawler', 'store' ]
+
+    steps:
+
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Publish new version
+        id: publish
+        run: |
+          VERSION=$(aws lambda get-alias --function-name ${{ matrix.lambda-function }} --name QA --query 'FunctionVersion' --output text)
+          echo "::set-output name=version::$VERSION"
+
+      - name: Update Lambda function alias
+        run: |
+          aws lambda update-alias --function-name ${{ matrix.lambda-function }} --name PROD --function-version ${{ steps.publish.outputs.version }}

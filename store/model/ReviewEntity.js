@@ -1,0 +1,24 @@
+class ReviewEntity {
+    id;
+    review_url;
+    review_text; 
+    review_date; 
+    rating; 
+    ai_checked; 
+    sentiment; 
+    responded; 
+    product_id; 
+    product_name; 
+    places; 
+    avatar; 
+    can_respond; 
+    review_got_from; 
+    created_at; 
+    updated_at; 
+    company_id; 
+    stream_id; 
+    tour_id; 
+    is_visible; 
+    review_text_response;
+    booking_id;
+}

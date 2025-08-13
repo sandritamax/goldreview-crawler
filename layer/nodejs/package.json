@@ -1,0 +1,33 @@
+{
+  "name": "tourreview-crawler-layer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tour-review/tourreview-crawler.git"
+  },
+  "author": "Koochapps",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tour-review/tourreview-crawler/issues"
+  },
+  "homepage": "https://github.com/tour-review/tourreview-crawler#readme",
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.536.0",
+    "aws-sdk": "^2.1581.0",
+    "cheerio": "^1.0.0-rc.12",
+    "date-fns": "^3.6.0",
+    "dotenv": "^16.4.5",
+    "dynamoose": "^4.0.0",
+    "express": "^4.18.3",
+    "js-yaml": "^4.1.0",
+    "jsdom": "^24.0.0",
+    "mysql": "^2.18.1",
+    "node-fetch": "^2.7.0",
+    "puppeteer-core": "^22.8.2",
+    "serverless-http": "^3.2.0",
+    "uuid": "^9.0.1"
+  }
+}

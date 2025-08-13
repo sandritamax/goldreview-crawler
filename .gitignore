@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Distribution files
+/dist
+/build
+/out
+
+# Other configurations
+.idea/
+.vscode/
+*.code-workspace
+*.code-workspace/
+*.tmproj
+*.esproj
+/coverage/
